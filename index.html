@@ -1,382 +1,358 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en" data-base="" data-page="home">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAISTAR Market — Caja / POS</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#f1f5f9;color:#111;overflow-x:hidden}
-.top{max-width:1300px;margin:0 auto;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:2px solid #e2e8f0;position:sticky;top:0;z-index:20}
-.logo{font-size:24px;font-weight:900}.logo span{color:#16a34a}.logo small{font-size:11px;color:#888;display:block;font-weight:600;letter-spacing:1px}
-.btn{border:none;padding:11px 18px;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px;transition:.15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.green{background:#16a34a;color:#fff}.btn.green:hover{background:#15803d}
-.btn.blue{background:#2563eb;color:#fff}.btn.dark{background:#111;color:#fff}.btn.white{background:#fff;color:#111;border:1px solid #ddd}.btn.orange{background:#f97316;color:#fff}.btn.purple{background:#7c3aed;color:#fff}
-.btn.big{width:100%;padding:14px;font-size:15px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.wrap{max-width:1300px;margin:0 auto;padding:14px;display:grid;grid-template-columns:1fr 380px;gap:14px;align-items:start}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px}
-.cat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.cat button{border:1px solid #e2e8f0;background:#fff;padding:8px 14px;border-radius:30px;font-weight:700;font-size:12px;cursor:pointer}
-.cat button.active{background:#111;color:#fff;border-color:#111}
-.search{width:100%;padding:11px 14px;border:1px solid #e2e8f0;border-radius:12px;outline:none;font-size:14px;margin-bottom:12px}
-.search:focus{border-color:#16a34a}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.prod{border:1px solid #eef2f7;border-radius:14px;padding:10px;cursor:pointer;transition:.15s;background:#fff;text-align:center;position:relative}
-.prod:hover{transform:translateY(-3px);border-color:#16a34a;box-shadow:0 10px 20px rgba(0,0,0,.08)}
-.prod .emoji{font-size:42px;display:block;margin:4px 0}
-.prod b{font-size:13px;line-height:1.3;display:block;min-height:34px}
-.prod .price{font-size:16px;font-weight:900;color:#16a34a;margin-top:4px}
-.prod .old{font-size:11px;color:#999;text-decoration:line-through}
-.prod .off{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;font-size:10px;font-weight:900;padding:3px 7px;border-radius:20px}
-.prod .stock{font-size:11px;color:#888}
-.bill-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #e2e8f0}
-.bill-item .em{width:44px;height:44px;background:#f8fafc;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
-.bill-item .info{flex:1}
-.bill-item .info b{font-size:13px;display:block;line-height:1.3}
-.bill-item .info span{font-size:11px;color:#888}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-weight:900;cursor:pointer}
-.qty b{font-size:13px;min-width:18px;text-align:center}
-.totals{font-size:13px;line-height:2}
-.totals .row{display:flex;justify-content:space-between}
-.totals .total{font-size:20px;font-weight:900;border-top:2px solid #111;padding-top:8px;margin-top:6px}
-.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:11px 18px;border-radius:30px;font-weight:700;font-size:13px;z-index:999;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
-.modal.show{display:flex}
-.box{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;outline:none;font-size:14px;margin-bottom:10px}
-input:focus{border-color:#16a34a}
-.machine{background:#111;color:#fff;border-radius:18px;padding:18px;text-align:center}
-.machine .screen{background:#0f172a;border:2px solid #334155;border-radius:12px;padding:14px;min-height:82px;margin-bottom:12px}
-.machine .screen small{color:#94a3b8;font-size:11px;letter-spacing:1px}
-.machine .screen b{font-size:22px;display:block;margin-top:4px}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.keypad button{background:#1e293b;color:#fff;border:1px solid #334155;border-radius:12px;padding:14px;font-size:18px;font-weight:900;cursor:pointer}
-.keypad button:hover{background:#334155}
-.keypad button.green{background:#16a34a;border-color:#16a34a}
-.keypad button.red{background:#ef4444;border-color:#ef4444}
-.ticket{background:#fff;border:1px dashed #999;padding:16px;font-family:monospace;font-size:13px;line-height:1.6;border-radius:10px}
-.ticket h3{text-align:center}
-.ticket .center{text-align:center}
-@media(max-width:1000px){.wrap{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Knights Of BD | Minecraft Server</title>
+  <meta name="description" content="The Knights Of BD — a premium Java Minecraft survival server. Live status, player count, ranks and store. Java 1.8 – 1.21.x.">
+  <meta name="theme-color" content="#04040b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="The Knights Of BD | Minecraft Server">
+  <meta property="og:description" content="Claim glory. Steal hearts. Survive the void. Join The Knights Of BD.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/png" href="assets/KnightLOGO9.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-<div id="toast"></div>
-<div class="top"><div class="logo">RAISTAR <span>MARKET</span><small>MERCADONA JESA — CAJA 01 • BARCELONA</small></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;background:#dcfce7;color:#16a34a;padding:6px 10px;border-radius:20px">● CAJA ABIERTA</span><button class="btn white" onclick="toast('Turno cerrado!')">Cerrar Caja</button><button class="btn dark" onclick="showSales()">📊 Ventas Hoy: <span id="salesToday">0.00€</span></button></div></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="wrap">
-<!-- LEFT - PRODUCTS -->
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="font-size:20px">🛒 Productos — Click karo, Bill me add!</h2><span style="font-size:12px;color:#888" id="prodCount">24 productos</span></div>
-<input class="search" id="search" placeholder="🔍 Buscar — Leche, Pan, Arroz..." oninput="renderProducts()">
-<div class="cat" id="cats">
-<button class="active" onclick="setCat('Todos',this)">Todos</button>
-<button onclick="setCat('Lacteos',this)">🥛 Lácteos</button>
-<button onclick="setCat('Panaderia',this)">🍞 Panadería</button>
-<button onclick="setCat('Frutas',this)">🍎 Frutas</button>
-<button onclick="setCat('Carnes',this)">🥩 Carnes</button>
-<button onclick="setCat('Bebidas',this)">🥤 Bebidas</button>
-<button onclick="setCat('Limpieza',this)">🧹 Limpieza</button>
-<button onclick="setCat('Snacks',this)">🍫 Snacks</button>
-</div>
-<div class="grid" id="prodGrid"></div>
-<div style="background:#fefce8;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:12px;font-size:12px;line-height:1.6"><b>💡 Tip:</b> Product pe <b>click</b> karo — Bill me add ho jayega! • <b>Barcode</b> scan jaisa — Fast hai! • <b>Domicilio</b> ke liye right side me <b>🛵 Domicilio</b> dabao!</div>
-</div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<!-- RIGHT - BILL / CAJA -->
-<div>
-<div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center"><h3>🧾 Ticket — Caja 01</h3><button class="btn white" style="padding:6px 10px;font-size:11px" onclick="clearCart()">🗑️ Limpiar</button></div>
-<p style="font-size:12px;color:#888;margin-top:4px">Cliente: <b id="clientName">Cliente General</b> • <span id="ticketNo">#0001</span> • <span id="ticketDate"></span></p>
-<div style="display:flex;gap:6px;margin:10px 0"><button class="btn white" style="flex:1;font-size:12px" onclick="setClient()">👤 Cliente</button><button class="btn white" style="flex:1;font-size:12px" onclick="applyDiscount()">🎟️ Descuento</button><button class="btn orange" style="flex:1;font-size:12px" onclick="openDomicilio()">🛵 Domicilio</button></div>
-<div id="billItems" style="min-height:120px;max-height:320px;overflow-y:auto"></div>
-<div class="totals">
-<div class="row"><span>Subtotal</span><b id="subtotal">0.00€</b></div>
-<div class="row"><span>Descuento <span id="discLabel"></span></span><b id="discount">-0.00€</b></div>
-<div class="row"><span>Domicilio <span id="deliLabel"></span></span><b id="deliCost">0.00€</b></div>
-<div class="row"><span>IVA (10% incluido)</span><b id="iva">0.00€</b></div>
-<div class="row total"><span>TOTAL</span><span id="grandTotal" style="color:#16a34a">0.00€</span></div>
-</div>
-<div class="paygrid">
-<button class="btn green big" onclick="payCash()">💶 Cash</button>
-<button class="btn dark big" onclick="openCardMachine()">💳 Pay with Card</button>
-</div>
-<button class="btn blue big" style="margin-top:8px" onclick="openDomicilio()">🛵 Domicilio — Enviar a Casa →</button>
-<button class="btn purple big" style="margin-top:8px" onclick="payBizum()">📱 Bizum — Pagar →</button>
-<p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Card ke liye Code <b style="color:#111">2010</b> dalna hai — Demo ke liye!</p>
-</div>
+  <!-- ============================ NAVBAR ============================ -->
+  <header class="site-nav" id="siteNav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="The Knights Of BD — home">
+        <img class="brand__logo" src="assets/KnightLOGO11.png" alt="" width="38" height="38" decoding="async">
+        <span class="brand__text">THE KNIGHTS<em>OF BD</em></span>
+      </a>
 
-<div class="card" style="margin-top:12px;background:#f0fdf4;border-color:#bbf7d0"><h3 style="font-size:14px">📈 Hoy — Ventas</h3><p style="font-size:12px;color:#555;line-height:1.8;margin-top:6px">Tickets: <b id="todayTickets">0</b><br>Total: <b id="todayTotal">0.00€</b><br>Última venta: <b id="lastSale">—</b></p><button class="btn white big" style="margin-top:8px" onclick="showSales()">Ver Todas Las Ventas →</button></div>
-</div>
-</div>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html" class="is-current" aria-current="page">Home</a>
+        <a href="#members">Members</a>
+        <a href="status/">Status</a>
+        <a href="store/">Store</a>
+        <a href="rules/">Rules</a>
+      </nav>
 
-<!-- CARD MACHINE MODAL -->
-<div class="modal" id="cardModal"><div class="box" style="max-width:400px">
-<div style="display:flex;justify-content:space-between;align-items:center"><h2>💳 Card Machine</h2><button onclick="closeModal('cardModal')" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer">X</button></div>
-<p style="font-size:12px;color:#888;margin:6px 0">RAISTAR Market • Caja 01 • <span id="cardTotalLabel">0.00€</span></p>
-<div class="machine">
-<div class="screen"><small>●●● DATÁFONO — INSERTA / ACERCA TU TARJETA</small><b id="machineScreen">Total: 0.00€<br><span style="font-size:13px;color:#94a3b8">Introduce PIN: ****</span></b><p id="machineMsg" style="font-size:12px;color:#4ade80;margin-top:4px"></p></div>
-<div style="display:flex;gap:8px;margin-bottom:10px"><button class="btn white" style="flex:1" onclick="setCardType('Visa')">VISA</button><button class="btn white" style="flex:1" onclick="setCardType('Mastercard')">Mastercard</button><button class="btn white" style="flex:1" onclick="setCardType('Apple Pay')">🍎 Apple Pay</button></div>
-<p style="font-size:12px;color:#94a3b8;margin-bottom:8px">PIN Code: <b id="pinDots" style="color:#fff;font-size:18px;letter-spacing:4px">____</b> &nbsp; <span id="cardTypeLabel" style="color:#f59e0b">Visa</span></p>
-<div class="keypad">
-<button onclick="pressKey('1')">1</button><button onclick="pressKey('2')">2</button><button onclick="pressKey('3')">3</button>
-<button onclick="pressKey('4')">4</button><button onclick="pressKey('5')">5</button><button onclick="pressKey('6')">6</button>
-<button onclick="pressKey('7')">7</button><button onclick="pressKey('8')">8</button><button onclick="pressKey('9')">9</button>
-<button class="red" onclick="clearPin()">⌫</button><button onclick="pressKey('0')">0</button><button class="green" onclick="confirmPin()">✓ OK</button>
-</div>
-<p style="font-size:11px;color:#94a3b8;margin-top:10px">Demo PIN: <b style="color:#fff">2010</b> — Ise dalo to payment ho jayega!</p>
-</div>
-<button class="btn white big" style="margin-top:10px" onclick="closeModal('cardModal')">Cancelar</button>
-</div></div>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm btn-store" href="store/">Store</a>
 
-<!-- CASH MODAL -->
-<div class="modal" id="cashModal"><div class="box">
-<div style="display:flex;justify-content:space-between"><h2>💶 Pago en Efectivo — Cash</h2><button onclick="closeModal('cashModal')" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer">X</button></div>
-<p style="font-size:13px;color:#666;margin:8px 0">Total a pagar: <b id="cashTotal" style="font-size:20px;color:#16a34a">0.00€</b></p>
-<label style="font-size:12px;font-weight:700">Cliente ne kitne diye?</label>
-<input id="cashGiven" type="number" placeholder="Ej: 20" oninput="calcChange()">
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn white" onclick="setCash(5)">5€</button><button class="btn white" onclick="setCash(10)">10€</button><button class="btn white" onclick="setCash(20)">20€</button><button class="btn white" onclick="setCash(50)">50€</button><button class="btn white" onclick="setCash(100)">100€</button><button class="btn white" onclick="setCashExact()">Exacto</button></div>
-<div style="background:#f0fdf4;border-radius:12px;padding:12px;font-size:14px;line-height:1.8"><div style="display:flex;justify-content:space-between"><span>Cambio / Vuelto:</span><b id="cashChange" style="font-size:20px;color:#16a34a">0.00€</b></div><div style="font-size:12px;color:#888" id="cashMsg">Paisa dalo...</div></div>
-<button class="btn green big" style="margin-top:12px" onclick="confirmCash()">✅ Cobrar Cash — Ticket Print Karo →</button>
-</div></div>
+        <div class="auth-slot" data-auth-slot>
+          <span class="auth-skeleton" aria-hidden="true"></span>
 
-<!-- DOMICILIO MODAL -->
-<div class="modal" id="deliModal"><div class="box">
-<div style="display:flex;justify-content:space-between"><h2>🛵 Domicilio — Enviar a Casa</h2><button onclick="closeModal('deliModal')" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer">X</button></div>
-<p style="font-size:13px;color:#666;margin:8px 0">Total productos: <b id="deliTotal">0.00€</b> + Envío <b>2.99€</b> = <b id="deliGrand" style="color:#16a34a">0.00€</b><br>Entrega en 30-45 min • Barcelona</p>
-<input id="dName" placeholder="Nombre — Ej: Maria Garcia">
-<input id="dPhone" placeholder="Teléfono — Ej: 600 123 456">
-<input id="dAddr" placeholder="Dirección — Ej: Carrer Mallorca 123, Barcelona">
-<select id="dPay"><option value="Card">💳 Card al entregar</option><option value="Cash">💶 Cash al entregar</option><option value="Bizum">📱 Bizum ahora</option><option value="Apple Pay">🍎 Apple Pay ahora</option></select>
-<textarea id="dNote" rows="2" placeholder="Nota — Ej: Timbre 2A, Sin cebolla..."></textarea>
-<button class="btn orange big" onclick="confirmDomicilio()">🛵 Confirmar Pedido — Domicilio →</button>
-<p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Pedido confirm hote hi Rider ko jayega!</p>
-</div></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-auth="guest" data-open-modal="authModal">
+            <i class="fa-solid fa-user"></i><span>Login</span>
+          </button>
 
-<!-- TICKET MODAL -->
-<div class="modal" id="ticketModal"><div class="box">
-<div style="display:flex;justify-content:space-between"><h2>✅ Pago Exitoso!</h2><button onclick="closeModal('ticketModal')" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer">X</button></div>
-<div class="ticket" id="ticketContent" style="margin:12px 0"></div>
-<div style="display:flex;gap:8px"><button class="btn dark" style="flex:1" onclick="printTicket()">🖨️ Imprimir Ticket</button><button class="btn green" style="flex:1" onclick="newSale()">➕ Nueva Venta →</button></div>
-</div></div>
+          <div class="user-menu" data-auth="user">
+            <button type="button" class="user-chip" id="userChip" aria-haspopup="true" aria-expanded="false">
+              <img data-user-avatar alt="" width="30" height="30" decoding="async">
+              <span data-user-name>Knight</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="user-dropdown" role="menu">
+              <div class="user-dropdown__head">
+                <strong data-user-name>Knight</strong>
+                <span data-user-email>—</span>
+              </div>
+              <a href="account/" role="menuitem"><i class="fa-solid fa-user"></i> My account</a>
+              <a href="account/#orders" role="menuitem"><i class="fa-solid fa-receipt"></i> My orders</a>
+              <a href="account/#wallet" role="menuitem"><i class="fa-solid fa-wallet"></i> My wallet</a>
+              <a href="store/" role="menuitem"><i class="fa-solid fa-store"></i> Store</a>
+              <button type="button" data-logout role="menuitem" class="is-danger">
+                <i class="fa-solid fa-right-from-bracket"></i> Log out
+              </button>
+            </div>
+          </div>
+        </div>
 
-<!-- SALES MODAL -->
-<div class="modal" id="salesModal"><div class="box"><div style="display:flex;justify-content:space-between"><h2>📊 Ventas Hoy</h2><button onclick="closeModal('salesModal')" style="border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;cursor:pointer">X</button></div><div id="salesList" style="margin-top:12px"></div><button class="btn dark big" style="margin-top:10px" onclick="closeModal('salesModal')">Cerrar</button></div></div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+      </div>
+    </div>
+  </header>
 
-<script>
-var products=[
-{id:1,name:"Leche Entera 1L",cat:"Lacteos",price:1.25,old:1.45,emoji:"🥛",stock:45,off:"-14%"},
-{id:2,name:"Pan de Molde",cat:"Panaderia",price:1.10,old:0,emoji:"🍞",stock:30},
-{id:3,name:"Huevos 12 uds",cat:"Lacteos",price:2.35,old:2.80,emoji:"🥚",stock:25,off:"-16%"},
-{id:4,name:"Arroz 1kg",cat:"Panaderia",price:1.45,old:0,emoji:"🍚",stock:50},
-{id:5,name:"Pollo Entero 1.5kg",cat:"Carnes",price:5.99,old:7.50,emoji:"🍗",stock:12,off:"-20%"},
-{id:6,name:"Plátanos 1kg",cat:"Frutas",price:1.65,old:0,emoji:"🍌",stock:40},
-{id:7,name:"Manzanas 1kg",cat:"Frutas",price:1.95,old:0,emoji:"🍎",stock:35},
-{id:8,name:"Coca-Cola 2L",cat:"Bebidas",price:1.85,old:2.10,emoji:"🥤",stock:28,off:"-12%"},
-{id:9,name:"Agua 1.5L",cat:"Bebidas",price:0.55,old:0,emoji:"💧",stock:60},
-{id:10,name:"Aceite Oliva 1L",cat:"Panaderia",price:4.95,old:5.80,emoji:"🫒",stock:18,off:"-15%"},
-{id:11,name:"Queso Manchego 250g",cat:"Lacteos",price:3.45,old:0,emoji:"🧀",stock:20},
-{id:12,name:"Jamón Serrano 100g",cat:"Carnes",price:3.95,old:0,emoji:"🥓",stock:15},
-{id:13,name:"Fairy Lavavajillas",cat:"Limpieza",price:2.75,old:0,emoji:"🧴",stock:22},
-{id:14,name:"Papel Higiénico 12 rollos",cat:"Limpieza",price:4.50,old:5.20,emoji:"🧻",stock:14,off:"-13%"},
-{id:15,name:"Chocolate Valor 200g",cat:"Snacks",price:1.95,old:0,emoji:"🍫",stock:33},
-{id:16,name:"Patatas Fritas 300g",cat:"Snacks",price:1.65,old:0,emoji:"🍟",stock:27},
-{id:17,name:"Café 250g",cat:"Bebidas",price:3.25,old:0,emoji:"☕",stock:19},
-{id:18,name:"Tomates 1kg",cat:"Frutas",price:1.85,old:0,emoji:"🍅",stock:38},
-{id:19,name:"Yogur Natural x4",cat:"Lacteos",price:1.55,old:0,emoji:"🍶",stock:29},
-{id:20,name:"Croissant x4",cat:"Panaderia",price:2.20,old:0,emoji:"🥐",stock:16},
-{id:21,name:"Zumo Naranja 1L",cat:"Bebidas",price:1.75,old:0,emoji:"🍊",stock:24},
-{id:22,name:"Helado Vainilla 500ml",cat:"Snacks",price:2.95,old:3.50,emoji:"🍦",stock:11,off:"-16%"},
-{id:23,name:"Pasta 500g",cat:"Panaderia",price:0.95,old:0,emoji:"🍝",stock:48},
-{id:24,name:"Detergente 3L",cat:"Limpieza",price:5.50,old:0,emoji:"🧺",stock:10},
-];
-var cart={}; var cat="Todos"; var discountPct=0; var discountCode=""; var deliMode=false; var deliInfo=null; var client="Cliente General"; var ticketCounter=1; var sales=[]; var pin=""; var cardType="Visa";
-function money(n){return n.toFixed(2)+"€";}
-function toast(m){var t=document.getElementById("toast");t.innerText=m;t.style.display="block";setTimeout(function(){t.style.display="none"},2400);}
-function setCat(c,el){cat=c;document.querySelectorAll("#cats button").forEach(function(b){b.classList.remove("active")});el.classList.add("active");renderProducts();}
-function renderProducts(){
-  var q=document.getElementById("search").value.toLowerCase();
-  var list=products.filter(function(p){return (cat==="Todos"||p.cat===cat) && p.name.toLowerCase().includes(q)});
-  document.getElementById("prodCount").innerText=list.length+" productos";
-  var html="";
-  list.forEach(function(p){
-    html+='<div class="prod" onclick="addToCart('+p.id+')">'+(p.off?'<span class="off">'+p.off+'</span>':'')+'<span class="emoji">'+p.emoji+'</span><b>'+p.name+'</b><div class="price">'+money(p.price)+' '+(p.old?'<span class="old">'+money(p.old)+'</span>':'')+'</div><div class="stock">Stock: '+p.stock+' • '+p.cat+'</div><div style="background:#16a34a;color:#fff;font-size:11px;font-weight:800;padding:5px;border-radius:8px;margin-top:6px">+ AÑADIR →</div></div>';
-  });
-  document.getElementById("prodGrid").innerHTML=html||'<p style="grid-column:1/-1;text-align:center;color:#888">Koi product nahi mila!</p>';
-}
-function addToCart(id){
-  cart[id]=(cart[id]||0)+1;
-  var p=products.find(function(x){return x.id===id});
-  toast(p.emoji+" "+p.name+" — Bill me add ho gaya! ✅");
-  renderBill();
-}
-function changeQty(id,d){
-  cart[id]=(cart[id]||0)+d;
-  if(cart[id]<=0) delete cart[id];
-  renderBill();
-}
-function removeItem(id){delete cart[id];renderBill();}
-function clearCart(){cart={};discountPct=0;discountCode="";deliMode=false;deliInfo=null;document.getElementById("discLabel").innerText="";document.getElementById("deliLabel").innerText="";renderBill();toast("Bill saaf ho gaya!");}
-function getTotals(){
-  var sub=0; Object.keys(cart).forEach(function(id){var p=products.find(function(x){return x.id==id}); sub+=p.price*cart[id];});
-  var disc=sub*discountPct/100;
-  var deli=deliMode?2.99:0;
-  var total=sub-disc+deli;
-  var iva=total*10/110;
-  return {sub:sub,disc:disc,deli:deli,total:total,iva:iva};
-}
-function renderBill(){
-  var html=""; var count=0;
-  Object.keys(cart).forEach(function(id){
-    var p=products.find(function(x){return x.id==id}); var q=cart[id]; count+=q;
-    html+='<div class="bill-item"><div class="em">'+p.emoji+'</div><div class="info"><b>'+p.name+'</b><span>'+money(p.price)+' / ud • '+p.cat+'</span></div><div class="qty"><button onclick="changeQty('+p.id+',-1)">-</button><b>'+q+'</b><button onclick="changeQty('+p.id+',1)">+</button></div><b style="min-width:55px;text-align:right">'+money(p.price*q)+'</b><button onclick="removeItem('+p.id+')" style="border:none;background:none;cursor:pointer">✕</button></div>';
-  });
-  if(!html) html='<p style="text-align:center;color:#999;padding:20px 0">🛒 Bill khaali hai!<br><span style="font-size:12px">Left side se product pe click karo!</span></p>';
-  document.getElementById("billItems").innerHTML=html;
-  var t=getTotals();
-  document.getElementById("subtotal").innerText=money(t.sub);
-  document.getElementById("discount").innerText="-"+money(t.disc);
-  document.getElementById("deliCost").innerText=money(t.deli);
-  document.getElementById("iva").innerText=money(t.iva);
-  document.getElementById("grandTotal").innerText=money(t.total);
-  document.getElementById("ticketNo").innerText="#"+String(ticketCounter).padStart(4,"0");
-  document.getElementById("ticketDate").innerText=new Date().toLocaleDateString("es-ES")+" "+new Date().toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
-  document.getElementById("clientName").innerText=client+(deliMode?" — 🛵 Domicilio":"");
-  updateSalesUI();
-}
-function setClient(){var n=prompt("Cliente ka naam?","Maria Garcia"); if(n){client=n;renderBill();toast("Cliente: "+n);}}
-function applyDiscount(){
-  var code=prompt("Descuento Code dalo:\n\nRAISTAR10 = 10% OFF\nWELCOME5 = 5% OFF\nVIP20 = 20% OFF");
-  if(!code) return;
-  code=code.toUpperCase().trim();
-  if(code==="RAISTAR10"){discountPct=10;discountCode=code;}
-  else if(code==="WELCOME5"){discountPct=5;discountCode=code;}
-  else if(code==="VIP20"){discountPct=20;discountCode=code;}
-  else{toast("❌ Galat code!");return;}
-  document.getElementById("discLabel").innerText="("+code+")";
-  renderBill(); toast("🎉 "+discountPct+"% Descuento lag gaya!");
-}
-function openDomicilio(){
-  if(Object.keys(cart).length===0){toast("Pehle product add karo!");return;}
-  var t=getTotals();
-  document.getElementById("deliTotal").innerText=money(t.sub-t.disc);
-  document.getElementById("deliGrand").innerText=money(t.sub-t.disc+2.99);
-  document.getElementById("deliModal").classList.add("show");
-}
-function confirmDomicilio(){
-  var n=document.getElementById("dName").value.trim(); var ph=document.getElementById("dPhone").value.trim(); var ad=document.getElementById("dAddr").value.trim();
-  if(!n||!ph||!ad){toast("Naam, Phone, Address sab bharo!");return;}
-  var pay=document.getElementById("dPay").value;
-  var note=document.getElementById("dNote").value.trim();
-  deliMode=true; deliInfo={name:n,phone:ph,addr:ad,pay:pay,note:note}; client=n+" — 🛵 Domicilio";
-  document.getElementById("deliLabel").innerText="(Domicilio)";
-  closeModal("deliModal"); renderBill();
-  toast("🛵 Domicilio set ho gaya! Ab payment karo — "+pay);
-  if(pay==="Apple Pay"||pay==="Bizum"){setTimeout(function(){openCardMachine();},600);}
-  else if(pay==="Cash"){setTimeout(function(){payCash();},600);}
-}
-function payCash(){
-  if(Object.keys(cart).length===0){toast("Pehle product add karo!");return;}
-  var t=getTotals();
-  document.getElementById("cashTotal").innerText=money(t.total);
-  document.getElementById("cashGiven").value=""; document.getElementById("cashChange").innerText="0.00€"; document.getElementById("cashMsg").innerText="Paisa dalo...";
-  document.getElementById("cashModal").classList.add("show");
-}
-function setCash(v){document.getElementById("cashGiven").value=v;calcChange();}
-function setCashExact(){var t=getTotals();document.getElementById("cashGiven").value=t.total.toFixed(2);calcChange();}
-function calcChange(){
-  var t=getTotals(); var given=parseFloat(document.getElementById("cashGiven").value)||0; var change=given-t.total;
-  document.getElementById("cashChange").innerText=money(Math.max(0,change));
-  document.getElementById("cashMsg").innerText=given>=t.total?"✅ Sahi hai! Cambio dena hai: "+money(change):"❌ Aur "+money(t.total-given)+" chahiye!";
-}
-function confirmCash(){
-  var t=getTotals(); var given=parseFloat(document.getElementById("cashGiven").value)||0;
-  if(given<t.total){toast("Paise kam hai! Aur chahiye!");return;}
-  closeModal("cashModal");
-  completeSale("Cash",{given:given,change:given-t.total});
-}
-function payBizum(){
-  if(Object.keys(cart).length===0){toast("Pehle product add karo!");return;}
-  var t=getTotals();
-  toast("📱 Bizum — 600 123 456 pe "+money(t.total)+" bhejo...");
-  setTimeout(function(){if(confirm("Bizum se "+money(t.total)+" aa gaya?\n\nHaan dabao to Ticket banega!")) completeSale("Bizum",{});},800);
-}
-function openCardMachine(){
-  if(Object.keys(cart).length===0){toast("Pehle product add karo!");return;}
-  pin=""; updatePinUI();
-  var t=getTotals();
-  document.getElementById("cardTotalLabel").innerText=money(t.total);
-  document.getElementById("machineScreen").innerHTML="Total: "+money(t.total)+"<br><span style='font-size:13px;color:#94a3b8'>Introduce PIN: ****</span>";
-  document.getElementById("machineMsg").innerText="";
-  document.getElementById("cardModal").classList.add("show");
-}
-function setCardType(type){cardType=type;document.getElementById("cardTypeLabel").innerText=type;toast(type+" select ho gaya!");}
-function pressKey(d){
-  if(pin.length>=4){toast("4 digit hi chahiye!");return;}
-  pin+=d; updatePinUI();
-  if(pin.length===4){setTimeout(confirmPin,300);}
-}
-function clearPin(){pin=pin.slice(0,-1);updatePinUI();}
-function updatePinUI(){document.getElementById("pinDots").innerText=(pin+"____").slice(0,4).split("").join(" ");}
-function confirmPin(){
-  if(pin.length!==4){toast("4 digit PIN dalo!");return;}
-  var t=getTotals();
-  if(pin==="2010"){
-    document.getElementById("machineScreen").innerHTML="<span style='color:#4ade80'>✅ APROBADO!</span><br><span style='font-size:14px'>Pago: "+money(t.total)+" — "+cardType+"</span>";
-    document.getElementById("machineMsg").innerText="🎉 Payment ho gaya! Ticket ban raha hai...";
-    setTimeout(function(){closeModal("cardModal");completeSale("Card — "+cardType+" (PIN 2010)",{card:cardType});},1200);
-  } else {
-    document.getElementById("machineScreen").innerHTML="<span style='color:#ef4444'>❌ DECLINADO!</span><br><span style='font-size:14px'>PIN incorrecto — Intenta de nuevo</span>";
-    document.getElementById("machineMsg").innerText="Galat PIN! Sahi PIN 2010 hai!";
-    pin=""; setTimeout(updatePinUI,500);
-    toast("❌ Galat PIN! Sahi PIN 2010 hai!");
-  }
-}
-function completeSale(method,extra){
-  var t=getTotals();
-  var sale={no:ticketCounter,total:t.total,method:method,items:Object.keys(cart).length,date:new Date().toLocaleString("es-ES"),client:client,deli:deliInfo,sub:t.sub,disc:t.disc,deliCost:t.deli};
-  sales.push(sale); ticketCounter++;
-  // Ticket banao
-  var itemsHtml=""; Object.keys(cart).forEach(function(id){var p=products.find(function(x){return x.id==id}); itemsHtml+="<div style='display:flex;justify-content:space-between'><span>"+p.emoji+" "+p.name+" x"+cart[id]+"</span><span>"+money(p.price*cart[id])+"</span></div>";});
-  var deliHtml=deliInfo?"<div>🛵 Domicilio: "+deliInfo.name+"<br>"+deliInfo.addr+"<br>"+deliInfo.phone+"<br>Pago: "+deliInfo.pay+(deliInfo.note?"<br>Nota: "+deliInfo.note:"")+"</div><div>------------------------------</div>":"";
-  var cashHtml=extra.given!==undefined?"<div>Cash dado: "+money(extra.given)+"</div><div>Cambio: "+money(extra.change)+"</div>":"";
-  document.getElementById("ticketContent").innerHTML=
-    "<h3>RAISTAR MARKET</h3><div class='center'>Carrer Mallorca 123, Barcelona<br>Tel: 600 123 456<br>------------------------------</div>"+
-    "<div>Ticket #"+String(sale.no).padStart(4,"0")+" • Caja 01<br>Fecha: "+sale.date+"<br>Cliente: "+sale.client+"<br>Método: "+method+"</div><div>------------------------------</div>"+itemsHtml+
-    "<div>------------------------------</div><div style='display:flex;justify-content:space-between'><span>Subtotal</span><span>"+money(t.sub)+"</span></div><div style='display:flex;justify-content:space-between'><span>Descuento</span><span>-"+money(t.disc)+"</span></div><div style='display:flex;justify-content:space-between'><span>Domicilio</span><span>"+money(t.deli)+"</span></div><div style='display:flex;justify-content:space-between'><span>IVA 10%</span><span>"+money(t.iva)+"</span></div>"+cashHtml+
-    "<div>------------------------------</div><div style='display:flex;justify-content:space-between;font-size:18px;font-weight:900'><span>TOTAL</span><span>"+money(t.total)+"</span></div>"+
-    "<div>------------------------------</div>"+deliHtml+"<div class='center'>¡Gracias por tu compra! ❤️<br>¡Vuelve pronto!</div>";
-  document.getElementById("ticketModal").classList.add("show");
-  renderBill(); updateSalesUI();
-  // Reset for next sale but keep ticket
-  cart={}; discountPct=0; discountCode=""; deliMode=false; deliInfo=null; client="Cliente General";
-  document.getElementById("discLabel").innerText=""; document.getElementById("deliLabel").innerText="";
-}
-function newSale(){closeModal("ticketModal");renderBill();toast("Nueva venta shuru! 🛒");}
-function printTicket(){toast("🖨️ Ticket print ho raha hai..."); window.print();}
-function updateSalesUI(){
-  var total=sales.reduce(function(s,x){return s+x.total},0);
-  document.getElementById("salesToday").innerText=money(total);
-  document.getElementById("todayTickets").innerText=sales.length;
-  document.getElementById("todayTotal").innerText=money(total);
-  document.getElementById("lastSale").innerText=sales.length?money(sales[sales.length-1].total)+" • "+sales[sales.length-1].method:"—";
-}
-function showSales(){
-  var html="";
-  if(!sales.length) html="<p style='color:#888'>Abhi koi venta nahi hai!</p>";
-  sales.slice().reverse().forEach(function(s){
-    html+="<div style='border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:8px'><b>Ticket #"+String(s.no).padStart(4,"0")+" — "+money(s.total)+"</b><br><span style='font-size:12px;color:#666'>"+s.date+" • "+s.method+" • "+s.client+"</span></div>";
-  });
-  document.getElementById("salesList").innerHTML=html;
-  document.getElementById("salesModal").classList.add("show");
-}
-function closeModal(id){document.getElementById(id).classList.remove("show");}
-renderProducts(); renderBill();
-</script>
+  <main id="main" class="shell">
+    <!-- ============================= HERO ============================ -->
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-reveal>
+          <span class="eyebrow">Java Edition · Season 1</span>
+          <h1>
+            <span class="line gradient-text">THE KNIGHTS</span>
+            <span class="line outline">OF BD</span>
+          </h1>
+          <p class="hero-tagline">
+            Claim glory. Steal hearts. Survive the void. A premium survival experience
+            with custom ranks, events and a community that actually plays together.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" data-ip="primary" data-copy>
+              <i class="fa-solid fa-play"></i> Play now
+            </button>
+            <a class="btn btn-ghost btn-lg" href="https://discord.gg/GU9426EpBM" data-discord target="_blank" rel="noopener">
+              <i class="fa-brands fa-discord"></i> Join Discord
+            </a>
+            <button class="btn btn-ghost btn-lg" data-open-modal="connectModal">
+              <i class="fa-solid fa-circle-question"></i> How to join
+            </button>
+          </div>
+
+          <div class="hero-ip">
+            <span>Server IP</span>
+            <div class="ip-box">
+              <code data-ip="primary">synapse.veltrionhost.com:25568</code>
+              <button type="button" class="ip-box__copy" data-ip="primary" data-copy>
+                <i class="fa-regular fa-copy"></i> Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-badges">
+            <span class="chip"><i class="fa-solid fa-shield-halved"></i> Anti-cheat</span>
+            <span class="chip"><i class="fa-solid fa-clock-rotate-left"></i> Daily backups</span>
+            <span class="chip"><i class="fa-solid fa-bolt"></i> 24/7 hosted</span>
+            <span class="chip"><i class="fa-solid fa-code-branch"></i> 1.8 – 1.21.x</span>
+          </div>
+        </div>
+
+        <!-- LIVE STATUS -->
+        <article class="status-card is-loading" data-status data-status-host="synapse.veltrionhost.com" data-status-port="25568" data-reveal>
+          <div class="status-card__top">
+            <div class="status-server">
+              <img class="status-server__icon" data-status-icon alt="" width="50" height="50" hidden decoding="async">
+              <div>
+                <p class="status-kicker">Live server</p>
+                <h2 class="status-name">The Knights Of BD</h2>
+              </div>
+            </div>
+            <span class="status-pill" data-status-pill>
+              <span class="status-pill__dot"></span>
+              <span data-status-label>Checking…</span>
+            </span>
+          </div>
+
+          <div class="status-body">
+            <div class="status-players">
+              <strong data-status-online>—</strong>
+              <span>/ <span data-status-max>—</span> players online</span>
+            </div>
+            <div class="status-bar" role="presentation"><span class="status-bar__fill" data-status-bar></span></div>
+          </div>
+
+          <dl class="status-meta">
+            <div><dt>Version</dt><dd data-status-version>—</dd></div>
+            <div><dt>Region</dt><dd>Asia</dd></div>
+            <div><dt>Updated</dt><dd data-status-updated>—</dd></div>
+          </dl>
+
+          <p class="status-motd" data-status-motd hidden></p>
+
+          <div class="status-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-ip="primary" data-copy>
+              <i class="fa-regular fa-copy"></i> Copy IP
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" data-status-refresh>
+              <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================ STATS =========================== -->
+    <section class="section--tight">
+      <div class="wrap">
+        <div class="stats-strip" data-reveal>
+          <div class="stat-cell"><i class="fa-solid fa-users"></i><strong>50</strong><span>Player slots</span></div>
+          <div class="stat-cell"><i class="fa-solid fa-cube"></i><strong>Paper 1.21.11</strong><span>Server software</span></div>
+          <div class="stat-cell"><i class="fa-brands fa-java"></i><strong>Java Edition</strong><span>1.8 – 1.21.x</span></div>
+          <div class="stat-cell"><i class="fa-solid fa-headset"></i><strong>24/7</strong><span>Staff &amp; support</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== MEMBERS ========================== -->
+    <section class="section" id="members">
+      <div class="wrap">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">The people behind the world</span>
+          <h2 class="section-title">Server <span class="gold-text">Legends</span></h2>
+          <p class="section-sub">The crew that keeps the realm running, the events flowing and the griefers banned.</p>
+        </div>
+
+        <div class="members-grid">
+          <article class="member-card member-card--owner" data-reveal>
+            <div class="member-card__icon"><i class="fa-solid fa-crown"></i></div>
+            <h3>Owner</h3>
+            <p class="member-card__name">Ahmad</p>
+            <p class="member-card__ign">IGN: <span>Slighter</span></p>
+            <span class="badge">Supreme Leader</span>
+          </article>
+
+          <article class="member-card member-card--coowner" data-reveal>
+            <div class="member-card__icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Co-Owner</h3>
+            <p class="member-card__name">Devanshu</p>
+            <p class="member-card__ign">IGN: <span>Devanshu</span></p>
+            <span class="badge">Right Hand</span>
+          </article>
+
+          <article class="member-card member-card--knight" data-reveal>
+            <div class="member-card__icon"><i class="fa-solid fa-user-tie"></i></div>
+            <h3>FOUNDER</h3>
+            <p class="member-card__name">HEMAL</p>
+            <p class="member-card__ign">IGN: <span>DevasisPal</span></p>
+            <span class="badge">The Suprime Ruler</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== FEATURES ========================= -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Why players stay</span>
+          <h2 class="section-title">Built for <span class="gradient-text">real players</span></h2>
+          <p class="section-sub">No pay-to-win nonsense. No lag spikes. Just a world worth logging into.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Anti-Cheat</h3>
+            <p>Active protection and staff review keep every fight fair.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Daily Backups</h3>
+            <p>Your builds and progress are backed up automatically, every day.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__icon"><i class="fa-solid fa-gauge-high"></i></div>
+            <h3>Zero Lag</h3>
+            <p>Paid 24/7 hosting on modern hardware with a stable tick rate.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <div class="feature-card__icon"><i class="fa-solid fa-heart"></i></div>
+            <h3>Active Community</h3>
+            <p>Events, Discord nights and a player base that actually talks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ STORE CTA ======================= -->
+    <section class="section--tight">
+      <div class="wrap">
+        <div class="cta-banner" data-reveal>
+          <div>
+            <span class="eyebrow">Support the server</span>
+            <h2>Grab a rank. Skip the queue.</h2>
+            <p>Ranks, coins and money vouchers are delivered by staff after payment. Every purchase keeps the server online and the events coming.</p>
+            <div class="cta-price"><strong data-rank-from>৳150</strong><span>starting rank price</span></div>
+          </div>
+          <div class="cta-banner__actions">
+            <a class="btn btn-gold btn-lg" href="store/"><i class="fa-solid fa-store"></i> Open store</a>
+            <a class="btn btn-ghost btn-lg" href="rules/"><i class="fa-solid fa-scroll"></i> Read rules</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="assets/KnightLOGO11.png" alt="" width="38" height="38" loading="lazy" decoding="async">
+            <span class="brand__text">THE KNIGHTS<em>OF BD</em></span>
+          </a>
+          <p>A Java Minecraft survival server built with friends, for friends. Claim glory. Steal hearts. Survive the void.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Play</h4>
+          <span><i class="fa-solid fa-server"></i> <code data-ip="primary">synapse.veltrionhost.com:25568</code></span>
+          <span><i class="fa-solid fa-server"></i> <code data-ip="alternate">knightsbd.mine.bz:25568</code></span>
+          <a href="status/"><i class="fa-solid fa-signal"></i> Server status</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="https://discord.gg/GU9426EpBM" data-discord target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i> Discord server</a>
+          <a href="store/"><i class="fa-solid fa-store"></i> Store</a>
+          <a href="rules/"><i class="fa-solid fa-scroll"></i> Rules</a>
+          <a href="account/"><i class="fa-solid fa-user"></i> My account</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The Knights Of BD. Not affiliated with Mojang or Microsoft.</span>
+        <span>Built by <span class="highlight">Hemal Das</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= CONNECTION MODAL ======================= -->
+  <div class="modal" id="connectModal" role="dialog" aria-modal="true" aria-labelledby="connectTitle" tabindex="-1">
+    <div class="modal__card">
+      <button type="button" class="modal__close" data-close-modal aria-label="Close">&times;</button>
+      <h2 id="connectTitle">Connect to the server</h2>
+      <p class="section-sub">Java Edition only. Both addresses point to the same world — use whichever is fastest for you.</p>
+
+      <div class="ip-list">
+        <div class="ip-row">
+          <div class="ip-row__head">
+            <h3>Primary address</h3>
+            <span class="badge badge--green">Recommended</span>
+          </div>
+          <div class="ip-row__value">
+            <code data-ip="primary">synapse.veltrionhost.com:25568</code>
+            <button type="button" class="btn btn-ghost btn-sm" data-ip="primary" data-copy>
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+
+        <div class="ip-row">
+          <div class="ip-row__head">
+            <h3>Alternate address</h3>
+            <span class="badge badge--muted">Backup</span>
+          </div>
+          <div class="ip-row__value">
+            <code data-ip="alternate">knightsbd.mine.bz:25568</code>
+            <button type="button" class="btn btn-ghost btn-sm" data-ip="alternate" data-copy>
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ip-note">
+        <i class="fa-solid fa-circle-info"></i>
+        Open Minecraft → <strong>Multiplayer</strong> → <strong>Add Server</strong>, paste the address and join.
+        Use version 1.8 – 1.21.x. If one address fails, try the other.
+      </div>
+
+      <div class="versions">
+        <i class="fa-solid fa-code-branch"></i>
+        Paper 1.21.11 · Java Edition · 50 slots · Asia
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/home.js"></script>
 </body>
 </html>
